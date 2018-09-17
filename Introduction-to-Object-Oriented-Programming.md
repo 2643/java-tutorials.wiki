@@ -6,6 +6,7 @@ Another way of looking at the world is as object-oriented.  The objects with whi
 ## Introduction to classes, objects and methods
 Java is an Object Oriented Programming (OOP) Language.   OOP is a style of programming that focuses on using objects to design and build software applications.	Programmers use the object oriented paradigm because the proper use of objects make it easier to build, maintain and update applications.  
 
+### Classes vs Objects
 An object is an instance of a class and a class is a program-code-template used for creating objects.  Often referred to as the blueprint of objects.  Classes and object names should be nouns like Person, Vehicle or Robot.  As a programmer you code a class that defines methods (definitions of behaviors) and attributes (definitions of variables).  Methods get invoked in response to messages and messages are transferred between objects.
 
 For example to code a robot class with no attributes or methods would be just a generic object.  With no attributes or behaviors like an object of nothing.  Although, it is a Java object it has some attributes that it has inherited from the Object class that it’s based on like an object ID.  It has also inherited methods like toString that print out the class name and object ID.  The follow example demonstrates that an empty class inherits the behaviors of a default Java object.
@@ -46,6 +47,7 @@ Robot object ID: com.team2643.tutorial.oop.Robot@5c8da962
 ```
 Note that the robot object ID is different for each robot firstRobotObject is 6a6824b3 and secondRobotObject is 5c8da962 these identifiers show two different objects instantiated from the Robot class.
 
+### The Constructor Method
 To add some attributes to this robot for example “name” we would need to add a data attribute to the class and a constructor method defining the name of the Robot object.   A constructor is a special method in a class used to create an object.  Any method that has the same name as the class is called a constructor.   For example:
 
 ```java
@@ -66,6 +68,7 @@ public class Robot {
 ```
 The constructor method is used to construct the object.  This constructor instantiates the object with a name for the robot object. The name is then a private attribute of the object.  The name identifies the robot object and cannot be changed.  Therefore, the name is "encapsulated" in the object because there is no way for any other object to send a message to this object to change it.  This is what is referred to as encapsulation in object oriented programming. Encapsulation is a valuable tool allowing the programming to control attributes and how they change inside the object.
 
+### Private and Public Methods
 Methods are added to the class to get the object to do an action.  Methods are typically verbs like walk, get and find   For example if the robot object wants to move forward along the x axis we would add a method called moveForward passing a distance of how far forward to move from the current location.  For this robot object other objects will want to know what the name is for a robot to identify the robot.  Therefore, it would be valuable to allow other objects to get the name, but not change the name.  Therefore, you will create two methods.  One method will be marked as "public" so that other objects have the ability to get the robot's name.  Another method will be created as "private" to only allow setting the name inside the class and only inside the robot class.  Here's an example demonstrating public and private methods.
 
 ```java
@@ -139,6 +142,7 @@ Robot object ID: com.team2643.tutorial.oop.Robot@5c8da962
 Robot name: R2-D2
 ```
 
+### Introduction to Encapsulation
 Now we will encapsulate a new object inside our robot object to identify the robot's location on a two dimensional plane.  The best object to store this data is the java.awt.Point object.  The robot will send messages to this object about location changes and this object will keep track of these location changes.  The following update to our robot class shows the location variable being set to the default point object which defaults to [x=0,y=0] as illustrated in the console output below.
 
 ```java
@@ -218,6 +222,7 @@ public enum Direction {
 	WEST
 }
 ```
+### What is an Enum?
 Note the enum keyword in place of class.  An enum is like a class that extends java.lang.Enum which extends from java.lang.Object instead of extending directly from java.lang.Object like using the class key word to create the object blueprint. Enum's work great for java switch statements.  A switch statement is a logic statement in Java that simplifies the complexity behind a large if-else if-else statement.  For example this is useful for the private move method shown below.
 
 ```java
