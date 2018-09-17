@@ -143,8 +143,6 @@ Robot name: C-3PO
 Robot object ID: com.team2643.tutorial.oop.Robot@5c8da962
 Robot name: R2-D2
 ```
-
-### Introduction to Encapsulation
 Now we will encapsulate a new object inside our robot object to identify the robot's location on a two dimensional plane.  The best object to store this data is the java.awt.Point object.  The robot will send messages to this object about location changes and this object will keep track of these location changes.  The following update to our robot class shows the location variable being set to the default point object which defaults to [x=0,y=0] as illustrated in the console output below.
 
 ```java
