@@ -9,7 +9,7 @@ Java is an Object Oriented Programming (OOP) Language.   OOP is a style of progr
 ### Classes vs Objects
 An object is an instance of a class and a class is a program-code-template used for creating objects.  Often referred to as the blueprint of objects.  Classes and object names should be nouns like Person, Vehicle or Robot.  As a programmer you code a class that defines methods (definitions of behaviors) and attributes (definitions of variables).  Methods get invoked in response to messages and messages are transferred between objects.
 
-For example to code a robot class with no attributes or methods would be just a generic object.  With no attributes or behaviors like an object of nothing.  Although, it is a Java object it has some attributes that it has inherited from the Object class that it’s based on like an object ID.  It has also inherited methods like toString that print out the class name and object ID.  The follow example demonstrates that an empty class inherits the behaviors of a default Java object.
+For example to code a robot class with no attributes or methods would be just a generic object.  With no attributes or behaviors like an object of nothing.  Although, it is a Java object it has some attributes that it has inherited from the Object class that it’s based on like an object ID.  It has also inherited methods like toString that print out the class name and object ID.  The following example demonstrates that an empty class inherits the behaviors of a default Java object.
 
 ```java
 public class Robot {
