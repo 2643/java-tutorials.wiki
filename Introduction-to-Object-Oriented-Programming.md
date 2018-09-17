@@ -53,7 +53,10 @@ public class Robot {
 	private String name = "";
 	
         /**
-         * constructor method
+         * Constructor method
+         * Used to create or construct the robot object.
+         * Note: Another way of saying constructing an object is instantiating an object.
+         * This constructor requires a robot to be instantiated with a name.
          **/
 	public Robot(String name) {
 		this.name = name;
