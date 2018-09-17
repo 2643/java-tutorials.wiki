@@ -47,7 +47,7 @@ Robot object ID: com.team2643.tutorial.oop.Robot@6a6824be
 
 Robot object ID: com.team2643.tutorial.oop.Robot@5c8da962
 ```
-Note that the robot object ID is different for each robot firstRobotObject is 6a6824b3 and secondRobotObject is 5c8da962 these identifiers show two different objects instantiated from the Robot class.
+Note that the robot object ID is different for each robot firstRobotObject is 6a6824b3 and secondRobotObject is 5c8da962 these identifiers show two different objects instantiated from the same Robot class.
 
 ### The Constructor Method
 To add some attributes to this robot for example “name” we would need to add a data attribute to the class and a constructor method defining the name of the Robot object.   A constructor is a special method in a class used to create an object.  Any method that has the same name as the class is called a constructor.   For example:
