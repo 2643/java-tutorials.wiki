@@ -166,7 +166,45 @@ public class Robot {
 
 }
 ```
+Now that we have a location variable we can start to add movement methods (behaviors of object) like moveForward and moveBackward. Notice how the move logic is encapsulated in a private method.  This makes it easier to keep the code "DRY" (Don't Repeat Yourself).  Duplicate code is error prone and a higher chance of introducing bugs.  Combining logic into a single method also makes it easier to maintain the code as will be demonstrated as we continue to extend functionality on the private "move" method.
 
+```java
+public class Robot {
+	private String name = "";
+	private Point location = new Point();
+	
+	public Robot(String name) {
+		setName(name);
+	}
+	
+	public void moveForward(Integer distance) {
+		move(distance);
+	}
+	
+	public void moveBackward(Integer distance) {
+		move(-distance);
+	}
+		
+	public Point getLocation() {
+		return location;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	private void setName(String name) {
+		this.name = name;
+	}
+	
+	private void move(Integer distance) {
+		Integer y = getLocation().y + distance;
+		getLocation().move(getLocation().x, y);
+	}
+
+}
+```
+ 
 
 
 `#fn1`: Metz, Sandi. Practical Object-Oriented Design: An Agile Primer Using Ruby (p. 1). Pearson Education. Kindle Edition.
