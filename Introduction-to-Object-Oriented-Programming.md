@@ -218,5 +218,94 @@ public enum Direction {
 	WEST
 }
 ```
-Note the enum keyword in place of class.
+Note the enum keyword in place of class.  An enum is like a class that extends java.lang.Enum which extends from java.lang.Object instead of extending directly from java.lang.Object like using the class key word to create the object blueprint. Enum's work great for java switch statements.  A switch statement is a logic statement in Java that simplifies the complexity behind a large if-else if-else statement.  For example this is useful for the private move method shown below.
+
+```java
+	private void move(Integer distance) {
+		Integer x, y = 0;
+		switch(getDirection()) {
+			case NORTH :
+				y = getLocation().y + distance;
+				getLocation().move(getLocation().x, y);
+				break;
+			case EAST :
+				x = getLocation().x - distance;
+				getLocation().move(x, getLocation().y);
+				break;			
+			case SOUTH :
+				y = getLocation().y - distance;
+				getLocation().move(getLocation().x, y);
+				break;			
+			case WEST :
+				x = getLocation().x + distance;
+				getLocation().move(x, getLocation().y);
+				break;			
+		}
+	}
+```
+Now the robot can move anywhere on the 2D plane.  Here's the code and console output from the robot world.
+```java
+public class RobotWorld {
+
+	public static void main(String[] args) {
+		System.out.println("Welcome to robot world!");
+		
+		Robot firstRobotObject = new Robot("C-3PO");
+		printRobotInfo(firstRobotObject);
+		firstRobotObject.moveForward(100);
+		firstRobotObject.setDirection(Direction.EAST);
+		firstRobotObject.moveForward(50);
+		printRobotInfo(firstRobotObject);
+		
+		Robot secondRobotObject = new Robot("R2-D2");
+		printRobotInfo(secondRobotObject);
+		secondRobotObject.moveBackward(50);
+		secondRobotObject.setDirection(Direction.WEST);
+		secondRobotObject.moveForward(100);
+		printRobotInfo(secondRobotObject);
+	}
+	
+	private static void printRobotInfo(Robot robot) {
+		System.out.println("\nRobot object ID: " + robot);
+		System.out.println("Robot name: " + robot.getName());
+		System.out.println("Robot location: [x=" + robot.getLocation().x + ",y=" + robot.getLocation().y + "]");
+		System.out.println("Robot direction: " + robot.getDirection());
+	}
+
+}
+```
+```
+Welcome to robot world!
+
+Robot object ID: com.team2643.tutorial.oop.Robot@2c13da15
+Robot name: C-3PO
+Robot location: [x=0,y=0]
+Robot direction: NORTH
+
+Robot object ID: com.team2643.tutorial.oop.Robot@2c13da15
+Robot name: C-3PO
+Robot location: [x=-50,y=100]
+Robot direction: EAST
+
+Robot object ID: com.team2643.tutorial.oop.Robot@77556fd
+Robot name: R2-D2
+Robot location: [x=0,y=0]
+Robot direction: NORTH
+
+Robot object ID: com.team2643.tutorial.oop.Robot@77556fd
+Robot name: R2-D2
+Robot location: [x=100,y=-50]
+Robot direction: WEST
+```
+
+
+
+
+
+
+
+
+
+
+
 `#fn1`: Metz, Sandi. Practical Object-Oriented Design: An Agile Primer Using Ruby (p. 1). Pearson Education. Kindle Edition.
