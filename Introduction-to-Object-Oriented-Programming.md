@@ -70,12 +70,18 @@ Methods are added to the class to get the object to do an action.  Methods are t
 
 ```java
 public class Robot {
+        // private access to name variable encapsulating it in the object
 	private String name = "";
 	
 	public Robot(String name) {
+                // Uses the private method to set the robot's name to make code more readable
 		setName(name);
 	}
 
+        /**
+         * Provide's ability for other objects to get the robot object's name to easily identify the robot.
+         * 
+         **/
 	public String getName() {
 		return name;
 	}
