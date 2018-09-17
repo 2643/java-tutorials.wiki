@@ -297,15 +297,101 @@ Robot name: R2-D2
 Robot location: [x=100,y=-50]
 Robot direction: WEST
 ```
+## Introduction to Polymorphism
+Now to teach one of the great features of object oriented programming referred to as **polymorphism**.  This is just a fancy word for a feature of a programming that allows routines to use variables of different types at different times.  To understand this statement let me illustrate polymorphism as a way to remove the switch statement by using this feature of object orientation.  It simplifies the methods in the robot object.  As you will notice every method has a body of only one line of code.  Doesn't get more simpler than that!  Yes you are creating other objects, but you are really sepearating out the concerns between each object allowing the objects to interact with each other properly during run time.  The first step is to create a "Motion" interface and then to create directional motion classes like "NorthernMotion" for northern motion that implement the methods defined in the "Motion" interface.  Note an interface is a reference type in Java. It is similar to class. It is a collection of methods with no implementation defining the methods or behaviors of the classes that implement the interface.  When a class implements an interface it inherits all of the methods defined in the interface and implements them specific to the class.  The following example should help you understand this better:
 
+Motion Interface
+```java
+import java.awt.Point;
 
+/**
+ * Notice the "interface" keyword to define the interface Motion
+ **/
+public interface Motion {
+        // Note: definitions of methods, but no implementation
+	public Point move(Point point, Integer distance);
+	public Direction getDirection();
+}
 
+```
+Now implement the Motion interface for the four directional objects.  Here's the SouthernMotion class as an example.
+```java
+import java.awt.Point;
 
+public class SouthernMotion implements Motion {
 
+	@Override
+	public Point move(Point point, Integer distance) {
+		Integer y = point.y - distance;
+		point.move(point.x, y);
+		return point;
+	}
 
+	@Override
+	public Direction getDirection() {
+		return Direction.SOUTH;
+	}
 
+}
+```
+notice the move method implements the logic specific to a robot that is moving in the southern direction.  The same class exists for all other directions but is adjusted according to that specific direction.  Now the Robot class can be changed to the following.  Notice the private move method is no longer a complex switch statement, but instead just calls the move method of the motion class simplifying the implementation of the robot class.
+```java
+public class Robot {
+	private String name = "";
+	private Point location = new Point();
+	private Motion motion = new NorthernMotion();
+	
+	public Robot(String name) {
+		setName(name);
+	}
+	
+	public void moveForward(Integer distance) {
+		move(distance);
+	}
+	
+	public void moveBackward(Integer distance) {
+		move(-distance);
+	}
+	
+	public Direction getDirection() {
+		return this.motion.getDirection();
+	}
+	
+	public void setNorthernMotion() {
+		this.motion = new NorthernMotion();
+	}
+	
+	public void setSouthernMotion() {
+		this.motion = new SouthernMotion();
+	}
+	
+	public void setEasternMotion() {
+		this.motion = new EasternMotion();
+	}
+	
+	public void setWesternMotion() {
+		this.motion = new WesternMotion();
+	}
+		
+	public Point getLocation() {
+		return location;
+	}
 
+	public String getName() {
+		return name;
+	}
 
+	private void setName(String name) {
+		this.name = name;
+	}
+	
+	private void move(Integer distance) {
+		motion.move(this.location, distance);
+	}
+}
+```
+
+When programming a robot you are dealing more with objects then procedures.  So leveraging object oriented programming you don't have to predict the exact procedure that will work for the success of the robot challenge.  Instead you can create a robot object that interacts with other objects to overcome the challenges without having to predict the exact sequence of events for success.  
 
 
 `#fn1`: Metz, Sandi. Practical Object-Oriented Design: An Agile Primer Using Ruby (p. 1). Pearson Education. Kindle Edition.
