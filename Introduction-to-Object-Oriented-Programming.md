@@ -197,6 +197,9 @@ public class Robot {
 		this.name = name;
 	}
 	
+        /**
+         * Only allows robot to move forward and backward on y-axis
+         **/
 	private void move(Integer distance) {
 		Integer y = getLocation().y + distance;
 		getLocation().move(getLocation().x, y);
@@ -204,7 +207,16 @@ public class Robot {
 
 }
 ```
- 
 
+At this point the robot object can only move forward and backward on the y-axis. To extend this further so that the robot can move anywhere on a 2D plane, we will introduce a Direction object and encapsulate that as a direction variable in the robot class.  The Direction object is a special data type object called an enum data type.  The "enum" keyword is short for Enumeration, which serves the purpose of representing a group of named constants in a programming language.  The following example shows the four directions on a compass.
 
+```java
+public enum Direction {
+	NORTH,
+	EAST,
+	SOUTH,
+	WEST
+}
+```
+Note the enum keyword in place of class.
 `#fn1`: Metz, Sandi. Practical Object-Oriented Design: An Agile Primer Using Ruby (p. 1). Pearson Education. Kindle Edition.
