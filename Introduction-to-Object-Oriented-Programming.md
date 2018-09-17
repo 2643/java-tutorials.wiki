@@ -74,12 +74,14 @@ public class Robot {
 	private String name = "";
 	
 	public Robot(String name) {
-                // Uses the private method to set the robot's name to make code more readable
+                // Uses the private method to set the robot's name
+                // to make the code more readable
 		setName(name);
 	}
 
         /**
-         * Provide's ability for other objects to get the robot object's name to easily identify the robot.
+         * Provide's ability for other objects to get the robot 
+         * object's name to easily identify the robot.
          * 
          **/
 	public String getName() {
@@ -93,6 +95,39 @@ public class Robot {
 }
 ```
 
+To demonstrate lack of access on a private method.  Here's code that attempts to use the setName private method.
+
+```java
+public class RobotWorld {
+
+	public static void main(String[] args) {
+		System.out.println("Welcome to robot world!");
+		
+		Robot firstRobotObject = new Robot("C-3PO");
+		printRobotInfo(firstRobotObject);
+		
+		Robot secondRobotObject = new Robot("R2-D2");
+		printRobotInfo(secondRobotObject);
+		
+                // invalid method call which will cause a compile error
+		secondRobotObject.setName("New Name");
+		
+	}
+	
+	private static void printRobotInfo(Robot robot) {
+		System.out.println("\nRobot object ID: " + robot);
+		System.out.println("Robot name: " + robot.getName());
+	}
+
+}
+```
+This code produces the following compile error
+```
+Exception in thread "main" java.lang.Error: Unresolved compilation problem: 
+	The method setName(String) from the type Robot is not visible
+
+	at com.team2643.tutorial.oop.RobotWorld.main(RobotWorld.java:14)
+```
 
 
 
