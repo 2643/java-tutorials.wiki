@@ -222,7 +222,7 @@ public enum Direction {
 	WEST
 }
 ```
-### What is an Enum?
+### Introduction to Enums
 Note the enum keyword in place of class.  An enum is like a class that extends java.lang.Enum which extends from java.lang.Object instead of extending directly from java.lang.Object like using the class key word to create the object blueprint. Enum's work great for java switch statements.  A switch statement is a logic statement in Java that simplifies the complexity behind a large if-else if-else statement.  For example this is useful for the private move method shown below.
 
 ```java
@@ -395,7 +395,7 @@ public class Robot {
 	}
 }
 ```
-
+## Conclusion
 When programming a robot you are dealing more with objects then procedures.  So leveraging object oriented programming you don't have to predict the exact procedure that will work for the success of the robot challenge.  Instead you can create a robot object that interacts with other objects to overcome the challenges without having to predict the exact sequence of events for success.  
 
 
