@@ -23,9 +23,11 @@ public class RobotWorld {
 	public static void main(String[] args) {
 		System.out.println("Welcome to robot world!");
 		
+                // Instantiating first robot object
 		Robot firstRobotObject = new Robot();
 		printRobotInfo(firstRobotObject);
 		
+                // Instantiating another robot different object using the same class
 		Robot secondRobotObject = new Robot();
 		printRobotInfo(secondRobotObject);
 		
