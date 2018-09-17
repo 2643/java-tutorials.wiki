@@ -128,7 +128,16 @@ Exception in thread "main" java.lang.Error: Unresolved compilation problem:
 
 	at com.team2643.tutorial.oop.RobotWorld.main(RobotWorld.java:14)
 ```
+Fixing the above main method in the robot world produces the following output in the console
+```
+Welcome to robot world!
 
+Robot object ID: com.team2643.tutorial.oop.Robot@6a6824be
+Robot name: C-3PO
+
+Robot object ID: com.team2643.tutorial.oop.Robot@5c8da962
+Robot name: R2-D2
+```
 
 
 
