@@ -65,7 +65,7 @@ The constructor method is used to construct the object.  This constructor instan
 
 Methods are added to the class to get the object to do an action.  Methods are typically verbs like walk, get and find   For example if the robot object wants to move forward along the x axis we would add a method called moveForward passing a distance of how far forward to move from the current location.  For this robot object other objects will want to know what the name is for a robot to identify the robot.  Therefore, it would be valuable to allow other objects to get the name, but not change the name.  Therefore, you will create two methods.  One method will be marked as "public" so that other objects have the ability to get the robot's name.  Another method will be created as "private" to only allow setting the name inside the class and only inside the robot class.  Here's an example demonstrating public and private methods.
 
-'''java
+```java
 public class Robot {
 	private String name = "";
 	
@@ -82,7 +82,7 @@ public class Robot {
 	}
 
 }
-'''
+```
 
 
 
